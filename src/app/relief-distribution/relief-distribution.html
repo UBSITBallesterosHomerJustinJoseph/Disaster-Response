@@ -1,0 +1,65 @@
+<div>
+  <h1>Relief Distribution Records</h1>
+
+  <div class="form-group">
+    <input type="date" id="recordDate" placeholder=" " [value]="date()" (input)="date.set($any($event.target).value)">
+    <label for="recordDate">Date</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="recordBarangay" placeholder=" " [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+    <label for="recordBarangay">Barangay</label>
+  </div>
+
+  <div class="form-group">
+    <input type="number" id="numberOfFamilies" placeholder=" " [value]="numberOfFamilies()" (input)="numberOfFamilies.set($any($event.target).value)">
+    <label for="numberOfFamilies">Families Assisted</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="reliefItems" placeholder=" " [value]="reliefItems()" (input)="reliefItems.set($any($event.target).value)">
+    <label for="reliefItems">Relief Items</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="distributedBy" placeholder=" " [value]="distributedBy()" (input)="distributedBy.set($any($event.target).value)">
+    <label for="distributedBy">Distributed By</label>
+  </div>
+
+  <button (click)="addRecord()">Add Record</button>
+  <hr>
+
+  <div *ngFor="let rec of records" class="record-card">
+    <div class="record-field"><strong>Date:</strong> {{ rec.date }}</div>
+    <div class="record-field"><strong>Barangay:</strong> {{ rec.barangay }}</div>
+    <div class="record-field"><strong>Families Assisted:</strong> {{ rec.numberOfFamilies }}</div>
+    <div class="record-field"><strong>Relief Items:</strong> {{ rec.reliefItems }}</div>
+    <div class="record-field"><strong>Distributed By:</strong> {{ rec.distributedBy }}</div>
+
+    <div class="form-row">
+      <div class="form-group" style="flex:1;">
+        <input type="date" placeholder=" " [value]="rec.date" (input)="rec.date = $any($event.target).value">
+        <label>Date</label>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <input type="text" placeholder=" " [value]="rec.barangay" (input)="rec.barangay = $any($event.target).value">
+        <label>Barangay</label>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <input type="number" placeholder=" " [value]="rec.numberOfFamilies" (input)="rec.numberOfFamilies = $any($event.target).value">
+        <label>Families Assisted</label>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <input type="text" placeholder=" " [value]="rec.reliefItems" (input)="rec.reliefItems = $any($event.target).value">
+        <label>Relief Items</label>
+      </div>
+      <div class="form-group" style="flex:1;">
+        <input type="text" placeholder=" " [value]="rec.distributedBy" (input)="rec.distributedBy = $any($event.target).value">
+        <label>Distributed By</label>
+      </div>
+    </div>
+
+    <button (click)="updateRecord(rec.id, rec.date, rec.barangay, rec.numberOfFamilies, rec.reliefItems, rec.distributedBy)">Update</button>
+    <button (click)="deleteRecord(rec.id)">Delete</button>
+  </div>
+</div>

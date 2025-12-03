@@ -1,0 +1,53 @@
+<!-- Evacuation Centers Module -->
+<div>
+  <h1>Evacuation Centers</h1>
+
+  <!-- Form Section -->
+  <div class="form-group">
+    <input type="text" id="centerName" placeholder=" " [value]="centerName()" (input)="centerName.set($any($event.target).value)">
+    <label for="centerName">Center Name</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="barangay" placeholder=" " [value]="barangay()" (input)="barangay.set($any($event.target).value)">
+    <label for="barangay">Barangay</label>
+  </div>
+
+  <div class="form-group">
+    <input type="number" id="capacity" placeholder=" " [value]="capacity()" (input)="capacity.set($any($event.target).value)">
+    <label for="capacity">Capacity</label>
+  </div>
+
+  <div class="form-group">
+    <input type="number" id="currentPopulation" placeholder=" " [value]="currentPopulation()" (input)="currentPopulation.set($any($event.target).value)">
+    <label for="currentPopulation">Current Population</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="status" placeholder=" " [value]="status()" (input)="status.set($any($event.target).value)">
+    <label for="status">Status</label>
+  </div>
+
+  <button (click)="addCenter()">Add Center</button>
+  <hr>
+
+  <!-- Recorded Centers -->
+  <div *ngFor="let rec of centers" class="record-card">
+    <div class="record-field"><strong>Center Name:</strong> {{ rec.centerName }}</div>
+    <div class="record-field"><strong>Barangay:</strong> {{ rec.barangay }}</div>
+    <div class="record-field"><strong>Capacity:</strong> {{ rec.capacity }}</div>
+    <div class="record-field"><strong>Current Population:</strong> {{ rec.currentPopulation }}</div>
+    <div class="record-field"><strong>Status:</strong> {{ rec.status }}</div>
+
+    <div class="form-row">
+      <input type="text" [value]="rec.centerName" (input)="rec.centerName = $any($event.target).value">
+      <input type="text" [value]="rec.barangay" (input)="rec.barangay = $any($event.target).value">
+      <input type="number" [value]="rec.capacity" (input)="rec.capacity = $any($event.target).value">
+      <input type="number" [value]="rec.currentPopulation" (input)="rec.currentPopulation = $any($event.target).value">
+      <input type="text" [value]="rec.status" (input)="rec.status = $any($event.target).value">
+    </div>
+
+    <button (click)="updateCenter(rec.id, rec.centerName, rec.barangay, rec.capacity, rec.currentPopulation, rec.status)">Update</button>
+    <button (click)="deleteCenter(rec.id)">Delete</button>
+  </div>
+</div>

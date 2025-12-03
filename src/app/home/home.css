@@ -1,0 +1,131 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 50vh; /* ⬅️ changed from 100vh to 50vh */
+
+  background-image: url('https://images.unsplash.com/photo-1529070538774-1843cb3265df?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* Blur overlay */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(4px);
+}
+
+/* Centered text */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  color: white;
+  padding: 20px;
+}
+
+.hero-content h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  text-shadow: 0 0 8px rgba(0,0,0,0.5);
+}
+
+.hero-content p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  text-shadow: 0 0 5px rgba(0,0,0,0.4);
+}
+
+
+
+/* ===========================
+   MAIN CONTENT
+   =========================== */
+.container {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+
+
+/* ===========================
+   CARDS
+   =========================== */
+.card-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.home-card {
+  flex: 1 1 280px;
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  border-radius: 10px;
+  padding: 25px 20px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+}
+
+.home-card h3 {
+  margin-top: 0;
+  color: #2f3640;
+}
+
+.home-card p {
+  color: #555;
+  font-size: 0.95rem;
+  margin: 15px 0 25px 0;
+}
+
+/* Card Buttons */
+.home-card button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5a5af0, #7a7af7);
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.home-card button:hover {
+  background: linear-gradient(135deg, #7a7af7, #9aaaff);
+  transform: translateY(-2px);
+}
+
+
+
+/* ===========================
+   RESPONSIVE
+   =========================== */
+@media (max-width: 768px) {
+  .card-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-content h1 {
+    font-size: 2.2rem;
+  }
+}

@@ -1,0 +1,142 @@
+/* Base styling for light theme */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f5f6fa;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+
+h1 {
+  text-align: center;
+  color: #2f3640;
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* Container for each module */
+div[style*="text-align:center"] {
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 25px 30px;
+  background: linear-gradient(145deg, #ffffff, #f0f4ff);
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+/* Form group for floating labels */
+.form-group {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.form-group input {
+  width: 100%;
+  max-width: 300px; /* Fixes overlap issue */
+  padding: 12px 12px 12px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: #fdfdfd;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #5a5af0;
+  box-shadow: 0 0 8px rgba(90,90,240,0.3);
+}
+
+/* Floating label effect */
+.form-group label {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  color: #aaa;
+  font-size: 1rem;
+  pointer-events: none;
+  transition: 0.3s ease all;
+}
+
+.form-group input:focus + label,
+.form-group input:not(:placeholder-shown) + label {
+  top: -8px;
+  left: 10px;
+  font-size: 0.8rem;
+  color: #5a5af0;
+  background: #f0f4ff;
+  padding: 0 4px;
+}
+
+/* Buttons with radiant gradient */
+button {
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5a5af0, #7a7af7);
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #7a7af7, #a0a0ff);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(90,90,240,0.3);
+}
+
+/* Divider */
+hr {
+  border: 0.5px solid #ddd;
+  margin: 25px 0;
+}
+
+/* Record card display with radiant gradient */
+.record-card {
+  background: linear-gradient(120deg, #ffffff, #e6f0ff);
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px 20px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.record-card:hover {
+  background: linear-gradient(120deg, #f0f8ff, #dce6ff);
+}
+
+.record-field {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+  color: #333;
+}
+
+.form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+
+.form-row input {
+  flex: 1;
+  max-width: 200px; /* Prevent overlapping */
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+/* Responsive for mobile */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+  button {
+    width: 100%;
+  }
+  .form-group input {
+    max-width: 100%;
+  }
+}

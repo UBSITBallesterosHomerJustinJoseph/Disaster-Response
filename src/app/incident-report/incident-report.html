@@ -1,0 +1,50 @@
+<div>
+  <h1>Disaster Incidents</h1>
+  <div class="form-group">
+    
+    <input type="date" id="date" placeholder=" " [value]="date()" (input)="date.set($any($event.target).value)">
+    <label for="date">Date of Incident</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="location" placeholder=" " [value]="location()" (input)="location.set($any($event.target).value)">
+    <label for="location">Location (Barangay / Street)</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="incidentType" placeholder=" " [value]="incidentType()" (input)="incidentType.set($any($event.target).value)">
+    <label for="incidentType">Incident Type (Flood, Typhoon, etc.)</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="damageLevel" placeholder=" " [value]="damageLevel()" (input)="damageLevel.set($any($event.target).value)">
+    <label for="damageLevel">Damage Level</label>
+  </div>
+
+  <div class="form-group">
+    <input type="text" id="remarks" placeholder=" " [value]="remarks()" (input)="remarks.set($any($event.target).value)">
+    <label for="remarks">Remarks</label>
+  </div>
+
+  <button (click)="addIncident()">Add Incident</button>
+  <hr>
+
+  <div *ngFor="let rec of incidents" class="record-card">
+    <div class="record-field"><strong>Date:</strong> {{ rec.date }}</div>
+    <div class="record-field"><strong>Location:</strong> {{ rec.location }}</div>
+    <div class="record-field"><strong>Type:</strong> {{ rec.incidentType }}</div>
+    <div class="record-field"><strong>Damage:</strong> {{ rec.damageLevel }}</div>
+    <div class="record-field"><strong>Remarks:</strong> {{ rec.remarks }}</div>
+    
+    <div class="form-row">
+      <input type="date" [value]="rec.date" (input)="rec.date = $any($event.target).value">
+      <input type="text" [value]="rec.location" (input)="rec.location = $any($event.target).value">
+      <input type="text" [value]="rec.incidentType" (input)="rec.incidentType = $any($event.target).value">
+      <input type="text" [value]="rec.damageLevel" (input)="rec.damageLevel = $any($event.target).value">
+      <input type="text" [value]="rec.remarks" (input)="rec.remarks = $any($event.target).value">
+    </div>
+
+    <button (click)="updateIncident(rec.id, rec.date, rec.location, rec.incidentType, rec.damageLevel, rec.remarks)">Update</button>
+    <button (click)="deleteIncident(rec.id)">Delete</button>
+  </div>
+</div>
